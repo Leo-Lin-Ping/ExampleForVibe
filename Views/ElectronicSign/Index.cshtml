@@ -1,0 +1,77 @@
+@model MyDashboardApp.Models.ElectronicSignViewModel
+@{
+    ViewData["Title"] = "電子簽到";
+}
+<h2>@(ViewData["Title"]?.ToString() ?? string.Empty)</h2>
+
+<div class="card mb-4 bg-light">
+    <div class="card-body text-center">
+        <h5 class="card-title mb-3"><i class="fas fa-clock text-info"></i> 當前時間</h5>
+        <h2 id="currentTime" class="text-primary mb-0">載入中...</h2>
+    </div>
+</div>
+
+<!-- 員工資訊顯示 -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">員工資訊</h5>
+        <div class="row">
+            <div class="col-md-4">
+                <strong>員工編號:</strong> <span id="employeeNo">@Model.EmployeeNo</span>
+            </div>
+            <div class="col-md-4">
+                <strong>部門:</strong> <span id="department">@Model.Department</span>
+            </div>
+            <div class="col-md-4">
+                <strong>員工姓名:</strong> <span id="employeeName">@Model.EmployeeName</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form asp-action="Index" method="post">
+    <input type="hidden" asp-for="EmployeeNo" />
+    <input type="hidden" asp-for="Department" />
+    <input type="hidden" asp-for="EmployeeName" />
+    
+    <div class="form-group">
+        <label asp-for="ClockInWay"></label>
+        <select asp-for="ClockInWay" class="form-control" required>
+            <option value="">請選擇打卡類型</option>
+            <option value="0">上班</option>
+            <option value="1">下班</option>
+        </select>
+        <span asp-validation-for="ClockInWay" class="text-danger"></span>
+    </div>
+    
+    <div class="form-group text-center mt-4">
+        <button type="submit" class="btn btn-primary btn-lg px-5">
+            <i class="fas fa-check-circle"></i> 打卡
+        </button>
+    </div>
+</form>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info mt-3">@(TempData["Message"]?.ToString() ?? string.Empty)</div>
+}
+@section Scripts {
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const timeStr = now.toLocaleString('zh-TW', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
+            document.getElementById('currentTime').textContent = timeStr;
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+    </script>
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

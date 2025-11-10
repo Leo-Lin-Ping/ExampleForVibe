@@ -1,0 +1,77 @@
+@model MyDashboardApp.Models.LeaveQueryResultItem
+@{
+    ViewData["Title"] = "假單明細";
+}
+
+<div class="modal-header">
+    <h5 class="modal-title">@ViewData["Title"]</h5>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<div class="modal-body">
+    <div class="card">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-4">假單編號:</dt>
+                <dd class="col-sm-8">@Model.FormNo</dd>
+
+                <dt class="col-sm-4">員工編號:</dt>
+                <dd class="col-sm-8">@Model.EmployeeNo</dd>
+
+                <dt class="col-sm-4">員工姓名:</dt>
+                <dd class="col-sm-8">@Model.EmployeeName</dd>
+
+                <dt class="col-sm-4">部門:</dt>
+                <dd class="col-sm-8">@Model.Department</dd>
+
+                <dt class="col-sm-4">假別:</dt>
+                <dd class="col-sm-8"><span class="badge badge-primary">@Model.LeaveType</span></dd>
+
+                <dt class="col-sm-4">開始日期:</dt>
+                <dd class="col-sm-8">@Model.StartDate.ToString("yyyy-MM-dd HH:mm")</dd>
+
+                <dt class="col-sm-4">結束日期:</dt>
+                <dd class="col-sm-8">@Model.EndDate.ToString("yyyy-MM-dd HH:mm")</dd>
+
+                <dt class="col-sm-4">請假天數:</dt>
+                <dd class="col-sm-8">@Model.LeaveDays 天</dd>
+
+                <dt class="col-sm-4">請假原因:</dt>
+                <dd class="col-sm-8">@Model.Reason</dd>
+
+                <dt class="col-sm-4">狀態:</dt>
+                <dd class="col-sm-8">
+                    @if (Model.Status == "已核准")
+                    {
+                        <span class="badge badge-success">@Model.Status</span>
+                    }
+                    else if (Model.Status == "審核中")
+                    {
+                        <span class="badge badge-warning">@Model.Status</span>
+                    }
+                    else if (Model.Status == "已退回")
+                    {
+                        <span class="badge badge-danger">@Model.Status</span>
+                    }
+                    else
+                    {
+                        <span class="badge badge-secondary">@Model.Status</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-4">申請日期:</dt>
+                <dd class="col-sm-8">@Model.CreatedDate.ToString("yyyy-MM-dd HH:mm")</dd>
+
+                @if (!string.IsNullOrEmpty(Model.ApprovalNote))
+                {
+                    <dt class="col-sm-4">審核備註:</dt>
+                    <dd class="col-sm-8">@Model.ApprovalNote</dd>
+                }
+            </dl>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-dismiss="modal">關閉</button>
+</div>

@@ -1,0 +1,18 @@
+@model MyDashboardApp.Models.AnnouncementManagerViewModel
+@{
+    { ViewData["Title"] = "公告細節"; }
+}
+@{ <h2>@(ViewData["Title"]?.ToString() ?? string.Empty)</h2>; }
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Title</h5>
+        <p class="card-text">@Model.Content</p>
+        <p><strong>開始時間:</strong> @Model.StartTime:yyyy-MM-dd HH:mm</p>
+        <p><strong>結束時間:</strong> @(Model.EndTime?.ToString("yyyy-MM-dd HH:mm") ?? "無")</p>
+        <p><strong>置頂:</strong> @(Model.IsTop ? "是" : "否")</p>
+        <p><strong>顯示:</strong> @(Model.IsShow ? "是" : "否")</p>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">編輯</a>
+        <a asp-action="Index" class="btn btn-secondary">返回列表</a>
+    </div>
+</div>

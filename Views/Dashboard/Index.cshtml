@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<h2>Dashboard</h2>
+
+<div class="row mt-4">
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-clock"></i> 電子簽到</h5>
+                <p class="card-text">員工上下班打卡、補卡申請與出勤記錄查詢。</p>
+                <a asp-controller="ElectronicSign" asp-action="Index" class="btn btn-primary">進入功能</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-file-earmark-text"></i> 假單查詢</h5>
+                <p class="card-text">假單查詢、匯出、明細與簽核歷史檢視。</p>
+                <a asp-controller="LeaveQuery" asp-action="Index" class="btn btn-primary">進入功能</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-megaphone"></i> 公告管理</h5>
+                <p class="card-text">公告清單、建立、編輯、刪除與狀態切換。</p>
+                <a asp-controller="AnnouncementManager" asp-action="Index" class="btn btn-primary">進入功能</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-cash-stack"></i> 薪資查詢</h5>
+                <p class="card-text">薪資資訊查詢、PDF 下載與統計報表。</p>
+                <a asp-controller="SalaryQuery" asp-action="Index" class="btn btn-primary">進入功能</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-folder"></i> 檔案管理</h5>
+                <p class="card-text">公告附件上傳與管理。</p>
+                <a asp-controller="FileManager" asp-action="Index" class="btn btn-primary">進入功能</a>
+            </div>
+        </div>
+    </div>
+</div>

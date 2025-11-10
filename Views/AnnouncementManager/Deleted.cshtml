@@ -1,0 +1,27 @@
+@model List<MyDashboardApp.Models.AnnouncementManagerViewModel>
+@{
+    { ViewData["Title"] = "已刪除公告"; }
+}
+@{ <h2>@(ViewData["Title"]?.ToString() ?? string.Empty)</h2>; }
+
+<a asp-action="Index" class="btn btn-secondary mb-3">返回清單</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>標題</th>
+            <th>開始時間</th>
+            <th>結束時間</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Title</td>
+            <td>@item.StartTime:yyyy-MM-dd</td>
+            <td>@(item.EndTime?.ToString("yyyy-MM-dd") ?? "-")</td>
+        </tr>
+    }
+    </tbody>
+</table>

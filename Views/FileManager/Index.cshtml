@@ -1,0 +1,21 @@
+@model MyDashboardApp.Models.FileManagerViewModel
+@{
+    ViewData["Title"] = "檔案管理";
+}
+<h2>@(ViewData["Title"]?.ToString() ?? string.Empty)</h2>
+
+<a asp-action="Upload" class="btn btn-primary mb-3">上傳檔案</a>
+
+@if (Model.UploadedFileGuids != null && Model.UploadedFileGuids.Any())
+{
+    <ul class="list-group">
+        @foreach (var guid in Model.UploadedFileGuids)
+        {
+            <li class="list-group-item">@guid</li>
+        }
+    </ul>
+}
+else
+{
+    <p>尚未上傳檔案。</p>
+}

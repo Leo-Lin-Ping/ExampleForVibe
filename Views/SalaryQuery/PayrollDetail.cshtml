@@ -1,0 +1,40 @@
+@model MyDashboardApp.Models.SalaryQueryViewModel
+@{
+    { ViewData["Title"] = "薪資明細"; }
+}
+@{ <h2>@(ViewData["Title"]?.ToString() ?? string.Empty)</h2>; }
+
+@if (Model.Results != null && Model.Results.Any())
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>員工編號</th>
+                <th>姓名</th>
+                <th>基本薪資</th>
+                <th>獎金</th>
+                <th>稅額</th>
+                <th>淨薪</th>
+                <th>月份</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Results)
+        {
+            <tr>
+                <td>@item.EmployeeNo</td>
+                <td>@item.EmployeeName</td>
+                <td>@item.BaseSalary</td>
+                <td>@item.Bonus</td>
+                <td>@item.Tax</td>
+                <td>@item.NetPay</td>
+                <td>@item.SalaryMonth:yyyy-MM</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>沒有資料。</p>
+}

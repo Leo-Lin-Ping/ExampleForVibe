@@ -1,0 +1,63 @@
+@model MyDashboardApp.Models.SalaryQueryViewModel
+@{
+    ViewData["Title"] = "薪資查詢";
+}
+<h2>@(ViewData["Title"]?.ToString() ?? string.Empty)</h2>
+
+<form asp-action="Index" method="post" class="mb-4">
+    <div class="form-row">
+        <div class="col">
+            <input type="date" asp-for="BeginDate" class="form-control" placeholder="開始日期" />
+        </div>
+        <div class="col">
+            <input type="date" asp-for="EndDate" class="form-control" placeholder="結束日期" />
+        </div>
+        <div class="col">
+            <input type="text" asp-for="EmployeeNo" class="form-control" placeholder="員工編號" />
+        </div>
+        <div class="col">
+            <button type="submit" class="btn btn-primary">查詢</button>
+            <a asp-action="Export" class="btn btn-success ml-2">匯出</a>
+            <a asp-action="Clear" class="btn btn-secondary ml-2">清除條件</a>
+        </div>
+    </div>
+</form>
+
+@if (Model.Results != null && Model.Results.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>員工編號</th>
+                <th>姓名</th>
+                <th>基本薪資</th>
+                <th>獎金</th>
+                <th>稅額</th>
+                <th>淨薪</th>
+                <th>月份</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Results)
+        {
+            <tr>
+                <td>@item.EmployeeNo</td>
+                <td>@item.EmployeeName</td>
+                <td>@item.BaseSalary</td>
+                <td>@item.Bonus</td>
+                <td>@item.Tax</td>
+                <td>@item.NetPay</td>
+                <td>@item.SalaryMonth:yyyy-MM</td>
+                <td>
+                    <a asp-action="DownloadPdf" asp-route-employeeId="@item.EmployeeId" class="btn btn-sm btn-info">PDF</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>尚無資料。</p>
+}

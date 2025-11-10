@@ -1,0 +1,7 @@
+@model MyDashboardApp.Models.SalaryQueryViewModel
+@{
+    { ViewData["Title"] = "薪資項目查詢與報表顯示"; }
+}
+@{ <h2>@(ViewData["Title"]?.ToString() ?? string.Empty)</h2>; }
+
+@await Html.PartialAsync("_SalaryInfo", Model.Results.FirstOrDefault())

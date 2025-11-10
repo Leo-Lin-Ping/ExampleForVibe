@@ -1,0 +1,251 @@
+@model MyDashboardApp.Models.LeaveQueryViewModel
+@{
+    ViewData["Title"] = "假單查詢";
+}
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-file-earmark-text text-primary"></i> 假單查詢</h2>
+    </div>
+
+    <form asp-action="Index" method="post" class="mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-gradient" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <h5 class="mb-0 text-white"><i class="bi bi-funnel"></i> 查詢條件</h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label asp-for="StartDate" class="form-label fw-bold">
+                            <i class="bi bi-calendar-check text-primary"></i> 開始日期
+                        </label>
+                        <input type="date" asp-for="StartDate" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="EndDate" class="form-label fw-bold">
+                            <i class="bi bi-calendar-x text-primary"></i> 結束日期
+                        </label>
+                        <input type="date" asp-for="EndDate" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="EmployeeNo" class="form-label fw-bold">
+                            <i class="bi bi-person-badge text-primary"></i> 員工編號
+                        </label>
+                        <input type="text" asp-for="EmployeeNo" class="form-control" placeholder="請輸入員工編號" />
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="LeaveType" class="form-label fw-bold">
+                            <i class="bi bi-bookmark text-primary"></i> 假別
+                        </label>
+                        <select asp-for="LeaveType" class="form-select">
+                            <option value="">全部</option>
+                            <option value="病假">病假</option>
+                            <option value="事假">事假</option>
+                            <option value="特休">特休</option>
+                            <option value="婚假">婚假</option>
+                            <option value="喪假">喪假</option>
+                            <option value="產假">產假</option>
+                            <option value="陪產假">陪產假</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="Status" class="form-label fw-bold">
+                            <i class="bi bi-flag text-primary"></i> 狀態
+                        </label>
+                        <select asp-for="Status" class="form-select">
+                            <option value="">全部</option>
+                            <option value="審核中">審核中</option>
+                            <option value="已核准">已核准</option>
+                            <option value="已退回">已退回</option>
+                            <option value="已取消">已取消</option>
+                        </select>
+                    </div>
+                    <div class="col-md-9 d-flex align-items-end">
+                        <div class="btn-group">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-search"></i> 查詢
+                            </button>
+                            <a asp-action="Export" class="btn btn-success btn-lg">
+                                <i class="bi bi-file-earmark-excel"></i> 匯出Excel
+                            </a>
+                            <button type="reset" class="btn btn-outline-secondary btn-lg">
+                                <i class="bi bi-arrow-clockwise"></i> 重設
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <i class="bi bi-info-circle-fill"></i> @(TempData["Message"]?.ToString() ?? string.Empty)
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (Model.Results != null && Model.Results.Any())
+    {
+        <div class="card shadow-sm">
+            <div class="card-header bg-gradient" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <h5 class="mb-0 text-white">
+                    <i class="bi bi-table"></i> 查詢結果 
+                    <span class="badge bg-light text-dark ms-2">共 @Model.TotalCount 筆</span>
+                </h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead style="background-color: #f8f9fa;">
+                            <tr>
+                                <th class="text-center" style="width: 8%;">假單編號</th>
+                                <th class="text-center" style="width: 8%;">員工編號</th>
+                                <th class="text-center" style="width: 10%;">員工姓名</th>
+                                <th class="text-center" style="width: 10%;">部門</th>
+                                <th class="text-center" style="width: 8%;">假別</th>
+                                <th class="text-center" style="width: 12%;">開始日期</th>
+                                <th class="text-center" style="width: 12%;">結束日期</th>
+                                <th class="text-center" style="width: 6%;">天數</th>
+                                <th class="text-center" style="width: 10%;">狀態</th>
+                                <th class="text-center" style="width: 16%;">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model.Results)
+                        {
+                            <tr>
+                                <td class="text-center fw-bold">@item.FormNo</td>
+                                <td class="text-center">@item.EmployeeNo</td>
+                                <td class="text-center">@item.EmployeeName</td>
+                                <td class="text-center">@item.Department</td>
+                                <td class="text-center">
+                                    <span class="badge" style="background-color: #667eea; font-size: 0.9rem;">
+                                        @item.LeaveType
+                                    </span>
+                                </td>
+                                <td class="text-center">@item.StartDate.ToString("yyyy-MM-dd")</td>
+                                <td class="text-center">@item.EndDate.ToString("yyyy-MM-dd")</td>
+                                <td class="text-center fw-bold">@item.LeaveDays</td>
+                                <td class="text-center">
+                                    @if (item.Status == "已核准")
+                                    {
+                                        <span class="badge bg-success" style="font-size: 0.9rem;">
+                                            <i class="bi bi-check-circle"></i> @item.Status
+                                        </span>
+                                    }
+                                    else if (item.Status == "審核中")
+                                    {
+                                        <span class="badge bg-warning text-dark" style="font-size: 0.9rem;">
+                                            <i class="bi bi-hourglass-split"></i> @item.Status
+                                        </span>
+                                    }
+                                    else if (item.Status == "已退回")
+                                    {
+                                        <span class="badge bg-danger" style="font-size: 0.9rem;">
+                                            <i class="bi bi-x-circle"></i> @item.Status
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary" style="font-size: 0.9rem;">
+                                            <i class="bi bi-dash-circle"></i> @item.Status
+                                        </span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Details" asp-route-id="@item.Id" 
+                                           class="btn btn-sm btn-outline-info" 
+                                           title="查看明細"
+                                           data-bs-toggle="tooltip">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a asp-action="Print" asp-route-id="@item.Id" 
+                                           class="btn btn-sm btn-outline-primary" 
+                                           title="列印"
+                                           data-bs-toggle="tooltip">
+                                            <i class="bi bi-printer"></i>
+                                        </a>
+                                        @if (item.Status == "已退回")
+                                        {
+                                            <form asp-action="Resubmit" asp-route-id="@item.Id" method="post" class="d-inline">
+                                                <button type="submit" 
+                                                        class="btn btn-sm btn-outline-warning" 
+                                                        title="重新送出"
+                                                        data-bs-toggle="tooltip">
+                                                    <i class="bi bi-arrow-clockwise"></i>
+                                                </button>
+                                            </form>
+                                        }
+                                        @if (item.Status == "審核中")
+                                        {
+                                            <a asp-action="Edit" asp-route-id="@item.Id" 
+                                               class="btn btn-sm btn-outline-success" 
+                                               title="編輯"
+                                               data-bs-toggle="tooltip">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <form asp-action="Cancel" asp-route-id="@item.Id" method="post" 
+                                                  class="d-inline" 
+                                                  onsubmit="return confirm('確定取消此假單？');">
+                                                <button type="submit" 
+                                                        class="btn btn-sm btn-outline-danger" 
+                                                        title="取消"
+                                                        data-bs-toggle="tooltip">
+                                                    <i class="bi bi-x-lg"></i>
+                                                </button>
+                                            </form>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card-footer bg-light">
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center mb-0">
+                            <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page - 1)">
+                                    <i class="bi bi-chevron-left"></i> 上一頁
+                                </a>
+                            </li>
+                            <li class="page-item active">
+                                <span class="page-link">第 @Model.Page 頁</span>
+                            </li>
+                            <li class="page-item @(Model.Page * Model.PageSize >= Model.TotalCount ? "disabled" : "")">
+                                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page + 1)">
+                                    下一頁 <i class="bi bi-chevron-right"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-inbox" style="font-size: 4rem; color: #ccc;"></i>
+                <h5 class="mt-3 text-muted">目前沒有符合條件的假單資料</h5>
+                <p class="text-muted">請調整查詢條件後再試</p>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // 啟用 Bootstrap tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+    </script>
+}

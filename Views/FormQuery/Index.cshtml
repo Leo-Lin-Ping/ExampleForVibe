@@ -1,0 +1,102 @@
+@model MyDashboardApp.Models.FormQueryViewModel
+@{
+    ViewData["Title"] = "表單條件查詢";
+}
+<h2>@(ViewData["Title"]?.ToString() ?? string.Empty)</h2>
+
+<form asp-action="Index" method="post" class="mb-4">
+    <div class="form-row">
+        <div class="col">
+            <input type="date" asp-for="StartDate" class="form-control" placeholder="開始日期" />
+        </div>
+        <div class="col">
+            <input type="date" asp-for="EndDate" class="form-control" placeholder="結束日期" />
+        </div>
+        <div class="col">
+            <input type="text" asp-for="DepartmentCode" class="form-control" placeholder="部門代碼" />
+        </div>
+        <div class="col">
+            <input type="text" asp-for="EmployeeNo" class="form-control" placeholder="員工編號" />
+        </div>
+        <div class="col">
+            <button type="submit" class="btn btn-primary">查詢</button>
+            <a asp-action="Export" asp-route-startDate="@Model.StartDate?.ToString("yyyy-MM-dd")" asp-route-endDate="@Model.EndDate?.ToString("yyyy-MM-dd")" class="btn btn-success ml-2">匯出</a>
+        </div>
+    </div>
+</form>
+
+@if (Model.Results != null && Model.Results.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>表單編號</th>
+                <th>類型</th>
+                <th>狀態</th>
+                <th>建立日期</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Results)
+        {
+            <tr>
+                <td>@item.FormNo</td>
+                <td>@item.FormType</td>
+                <td>@item.Status</td>
+                <td>@item.CreatedDate:yyyy-MM-dd</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info" data-toggle="modal" data-target="#detailModal">明細</a>
+                    <a asp-action="GetSignFlow" asp-route-id="@item.Id" class="btn btn-sm btn-secondary" data-toggle="modal" data-target="#flowModal">簽核歷史</a>
+                    <a asp-action="Print" asp-route-id="@item.Id" class="btn btn-sm btn-primary">列印</a>
+                    <form asp-action="Resubmit" asp-route-id="@item.Id" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-warning">重新送出</button>
+                    </form>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-success">編輯</a>
+                    <form asp-action="Cancel" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('確定取消此表單？');">
+                        <button type="submit" class="btn btn-sm btn-danger">取消</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <nav>
+        <ul class="pagination">
+            <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Page" asp-route-page="@(Model.Page - 1)">上一頁</a>
+            </li>
+            <li class="page-item active"><span class="page-link">@Model.Page</span></li>
+            <li class="page-item @(Model.Page * Model.PageSize >= Model.TotalCount ? "disabled" : "")">
+                <a class="page-link" asp-action="Page" asp-route-page="@(Model.Page + 1)">下一頁</a>
+            </li>
+        </ul>
+    </nav>
+}
+else
+{
+    <p>目前沒有資料。</p>
+}
+
+<!-- Detail Modal -->
+<div class="modal fade" id="detailModal" tabindex="-1" role="dialog" aria-labelledby="detailModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-body" id="detailContent">
+        <!-- 內容由 Ajax 載入 -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sign Flow Modal -->
+<div class="modal fade" id="flowModal" tabindex="-1" role="dialog" aria-labelledby="flowModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-body" id="flowContent">
+        <!-- 內容由 Ajax 載入 -->
+      </div>
+    </div>
+  </div>
+</div>

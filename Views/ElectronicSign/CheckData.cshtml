@@ -1,0 +1,8 @@
+@model dynamic
+@{
+    { ViewData["Title"] = "簽到資料檢查"; }
+}
+@{ <h2>@(ViewData["Title"]?.ToString() ?? string.Empty)</h2>; }
+
+<p>狀態: @Model.Status</p>
+<p>時間: @Model.Time</p>

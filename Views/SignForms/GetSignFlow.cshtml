@@ -1,0 +1,10 @@
+@model dynamic
+<div>
+    <h4>簽核歷史</h4>
+    <ul>
+        @foreach (var step in Model.Steps)
+        {
+            <li>@step</li>
+        }
+    </ul>
+</div>

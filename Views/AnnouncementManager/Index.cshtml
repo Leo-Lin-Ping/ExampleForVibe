@@ -1,0 +1,41 @@
+@model List<MyDashboardApp.Models.AnnouncementManagerViewModel>
+@{
+    ViewData["Title"] = "公告清單查詢";
+}
+<h2>@(ViewData["Title"]?.ToString() ?? string.Empty)</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">新增公告</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>標題</th>
+            <th>開始時間</th>
+            <th>結束時間</th>
+            <th>置頂</th>
+            <th>顯示</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Title</td>
+            <td>@item.StartTime:yyyy-MM-dd</td>
+            <td>@(item.EndTime?.ToString("yyyy-MM-dd") ?? "-")</td>
+            <td>@(item.IsTop ? "是" : "否")</td>
+            <td>@(item.IsShow ? "顯示" : "隱藏")</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">編輯</a>
+                <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('確定刪除？');">
+                    <button type="submit" class="btn btn-sm btn-danger">刪除</button>
+                </form>
+                <form asp-action="ToggleStatus" asp-route-id="@item.Id" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-info">@((item.IsShow) ? "隱藏" : "顯示")</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
